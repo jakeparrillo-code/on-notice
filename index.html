@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Officially On Notice | Public Grievance Registry</title>
-  <meta name="description" content="Place concepts, inanimate objects, and bad habits officially on notice. Submit your 2026 Airing of Grievances." />
+  <title>Officially On Notice | Federal Bureau of Petty Grievances</title>
+  <meta name="description" content="Form OON-1040B: Place concepts, inanimate objects, and bad habits officially on notice for the public record." />
   
   <!-- Google Fonts: Space Mono & Courier Prime -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -13,26 +13,15 @@
 
   <style>
     :root {
-      --bg-color: #E3E5E8;
-      --card-bg: #F4F5F7;
-      --ink: #111111;
-      --muted: #525866;
-      --accent: #C81E1E;
-      --accent-dark: #991B1B;
-      --border: #111111;
-      --pole-shine: linear-gradient(90deg, #9CA3AF 0%, #F9FAFB 35%, #6B7280 65%, #D1D5DB 100%);
-      --shadow: 4px 4px 0px #111111;
-    }
-
-    body.standard-mode {
-      --bg-color: #F6F4EE;
-      --card-bg: #FFFFFF;
+      --bg-color: #EFECE4;
+      --paper-bg: #FAF9F5;
       --ink: #141413;
-      --muted: #5C5B57;
-      --accent: #C81E1E;
-      --accent-dark: #991B1B;
+      --muted: #575652;
+      --accent: #B91C1C;
+      --accent-dark: #881313;
+      --navy: #1E293B;
       --border: #141413;
-      --shadow: 4px 4px 0px #141413;
+      --shadow: 5px 5px 0px #141413;
     }
 
     * {
@@ -46,131 +35,120 @@
       color: var(--ink);
       font-family: 'Courier Prime', monospace;
       line-height: 1.5;
-      transition: background-color 0.25s ease;
-      padding-bottom: 60px;
+      padding-bottom: 64px;
     }
 
     h1, h2, h3, .mono-bold, button, .badge {
       font-family: 'Space Mono', monospace;
     }
 
-    /* Top Mode Banner */
-    .top-bar {
-      background: var(--ink);
-      color: #FFFFFF;
-      padding: 10px 16px;
+    /* Official Government Top Bar */
+    .gov-banner {
+      background: var(--navy);
+      color: #F8FAFC;
+      padding: 8px 16px;
+      font-size: 0.72rem;
+      letter-spacing: 0.8px;
+      border-bottom: 2px solid var(--border);
       display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
+      justify-content: center;
       align-items: center;
       gap: 10px;
-      font-size: 0.78rem;
-      border-bottom: 2px solid var(--border);
-    }
-
-    .mode-switch {
-      display: inline-flex;
-      border: 1px solid #FFFFFF;
-      background: #222;
-    }
-
-    .mode-btn {
-      background: transparent;
-      color: #CCC;
-      border: none;
-      padding: 5px 10px;
-      font-size: 0.72rem;
-      cursor: pointer;
-      text-transform: uppercase;
-      font-weight: 700;
-    }
-
-    .mode-btn.active {
-      background: var(--accent);
-      color: #FFFFFF;
-    }
-
-    /* Container */
-    .container {
-      max-width: 760px;
-      margin: 0 auto;
-      padding: 24px 16px;
-    }
-
-    /* Header */
-    header {
       text-align: center;
-      margin-bottom: 28px;
-      padding: 24px 18px;
-      background: var(--card-bg);
+    }
+
+    .gov-dot {
+      width: 7px;
+      height: 7px;
+      background: #22C55E;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    /* Single-Column Container */
+    .container {
+      max-width: 740px;
+      margin: 0 auto;
+      padding: 26px 16px;
+    }
+
+    /* Main Agency Header */
+    header {
+      background: var(--paper-bg);
       border: 2px solid var(--border);
       box-shadow: var(--shadow);
+      padding: 26px 22px;
+      margin-bottom: 28px;
       position: relative;
     }
 
-    .stamp-tag {
-      display: inline-block;
-      border: 2px solid var(--accent);
-      color: var(--accent);
+    .form-meta-strip {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 2px solid var(--border);
+      padding-bottom: 10px;
+      margin-bottom: 18px;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.72rem;
       font-weight: 700;
-      font-size: 0.75rem;
-      padding: 2px 10px;
+      color: var(--muted);
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .agency-lockup {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 14px;
+    }
+
+    @media (max-width: 520px) {
+      .agency-lockup {
+        flex-direction: column;
+        text-align: center;
+      }
+    }
+
+    .agency-seal {
+      width: 72px;
+      height: 72px;
+      flex-shrink: 0;
+    }
+
+    .agency-kicker {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.74rem;
+      font-weight: 700;
       letter-spacing: 1.5px;
+      color: var(--accent);
       text-transform: uppercase;
-      transform: rotate(-1.5deg);
-      margin-bottom: 10px;
+      margin-bottom: 3px;
     }
 
     header h1 {
-      font-size: clamp(1.75rem, 5vw, 2.5rem);
-      letter-spacing: -1px;
-      line-height: 1.1;
+      font-size: clamp(1.7rem, 4.8vw, 2.35rem);
+      letter-spacing: -0.8px;
+      line-height: 1.08;
       text-transform: uppercase;
-      margin-bottom: 10px;
     }
 
-    header p {
-      font-size: 0.95rem;
-      color: var(--muted);
-      max-width: 560px;
-      margin: 0 auto;
+    .jurisdiction-box {
+      background: #F1EFE8;
+      border-left: 4px solid var(--ink);
+      padding: 10px 14px;
+      font-size: 0.86rem;
+      color: var(--ink);
+      margin-top: 12px;
     }
 
-    /* Aluminum Pole Divider (Festivus Only) */
-    .aluminum-pole-wrap {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 12px;
-      margin: 22px 0;
-    }
-
-    body.standard-mode .aluminum-pole-wrap {
-      display: none;
-    }
-
-    .aluminum-pole {
-      height: 12px;
-      flex: 1;
-      background: var(--pole-shine);
-      border: 1.5px solid #374151;
-    }
-
-    .pole-label {
-      font-size: 0.7rem;
-      text-transform: uppercase;
-      letter-spacing: 1px;
-      color: var(--muted);
-      white-space: nowrap;
-      font-weight: 700;
-    }
-
-    /* Panel Cards */
+    /* Form & Docket Panels */
     .panel {
-      background: var(--card-bg);
+      background: var(--paper-bg);
       border: 2px solid var(--border);
       box-shadow: var(--shadow);
-      padding: 22px 20px;
+      padding: 24px 22px;
       margin-bottom: 28px;
     }
 
@@ -186,26 +164,36 @@
     }
 
     .panel-header h2 {
-      font-size: 1.2rem;
+      font-size: 1.12rem;
       text-transform: uppercase;
     }
 
     .panel-sub {
-      font-size: 0.78rem;
+      font-size: 0.75rem;
       color: var(--muted);
+      font-family: 'Space Mono', monospace;
     }
 
     /* Form Controls */
     .form-group {
-      margin-bottom: 14px;
+      margin-bottom: 16px;
     }
 
     label {
       display: block;
+      font-family: 'Space Mono', monospace;
       font-weight: 700;
-      font-size: 0.82rem;
-      margin-bottom: 5px;
+      font-size: 0.78rem;
+      margin-bottom: 6px;
       text-transform: uppercase;
+    }
+
+    .label-hint {
+      font-family: 'Courier Prime', monospace;
+      font-weight: 400;
+      text-transform: none;
+      color: var(--muted);
+      font-size: 0.82rem;
     }
 
     input[type="text"], textarea {
@@ -221,7 +209,7 @@
 
     input[type="text"]:focus, textarea:focus {
       border-color: var(--accent);
-      background: #FFFDFD;
+      background: #FFFDFC;
     }
 
     .enemy-row {
@@ -234,12 +222,12 @@
     .enemy-num {
       font-family: 'Space Mono', monospace;
       font-weight: 700;
-      font-size: 0.95rem;
-      width: 26px;
+      font-size: 0.82rem;
+      width: 42px;
       text-align: center;
       background: var(--ink);
-      color: #FFF;
-      padding: 9px 0;
+      color: #FFFFFF;
+      padding: 10px 0;
       flex-shrink: 0;
     }
 
@@ -250,11 +238,11 @@
       border: 2px solid var(--border);
       box-shadow: 3px 3px 0px var(--border);
       padding: 14px 18px;
-      font-size: 1rem;
+      font-size: 0.98rem;
       font-weight: 700;
       text-transform: uppercase;
       cursor: pointer;
-      letter-spacing: 0.5px;
+      letter-spacing: 0.6px;
       transition: transform 0.08s ease;
     }
 
@@ -277,8 +265,8 @@
       color: var(--ink);
       border: 2px solid var(--border);
       box-shadow: 2px 2px 0px var(--border);
-      padding: 10px 14px;
-      font-size: 0.85rem;
+      padding: 12px 14px;
+      font-size: 0.84rem;
       font-weight: 700;
       text-transform: uppercase;
       cursor: pointer;
@@ -288,28 +276,93 @@
       background: #F3F4F6;
     }
 
-    /* Share Card Result Box */
+    /* Printed Summons Stage & Animated Rubber Stamp */
     #summonsResult {
       display: none;
-      margin-top: 22px;
-      padding-top: 20px;
+      margin-top: 24px;
+      padding-top: 22px;
       border-top: 2px dashed var(--border);
-      text-align: center;
+    }
+
+    .print-stage {
+      position: relative;
+      max-width: 560px;
+      margin: 0 auto 18px auto;
+      overflow: hidden;
+      border: 2px solid var(--border);
+      box-shadow: var(--shadow);
+      background: #FAF9F5;
+    }
+
+    @keyframes paperEject {
+      0% {
+        opacity: 0;
+        transform: translateY(-24px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .print-stage.printing {
+      animation: paperEject 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
 
     #summonsCanvas {
-      max-width: 100%;
+      width: 100%;
       height: auto;
-      border: 2px solid var(--border);
-      box-shadow: var(--shadow);
-      margin: 0 auto 16px auto;
       display: block;
+    }
+
+    /* Animated DOM Overlay Stamp that slams onto the printed sheet */
+    .animated-stamp-overlay {
+      position: absolute;
+      right: 7%;
+      bottom: 8.5%;
+      border: 4px solid var(--accent);
+      color: var(--accent);
+      background: rgba(250, 249, 245, 0.9);
+      padding: 6px 14px;
+      font-family: 'Space Mono', monospace;
+      font-weight: 700;
+      font-size: clamp(1rem, 3vw, 1.35rem);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      pointer-events: none;
+      opacity: 0;
+      transform: rotate(-12deg) scale(2.8);
+      box-shadow: inset 0 0 0 2px var(--accent);
+    }
+
+    @keyframes rubberStampSlam {
+      0% {
+        opacity: 0;
+        transform: rotate(-18deg) scale(3.1);
+      }
+      60% {
+        opacity: 1;
+        transform: rotate(-11deg) scale(0.92);
+      }
+      80% {
+        transform: rotate(-12.5deg) scale(1.04);
+      }
+      100% {
+        opacity: 0.96;
+        transform: rotate(-12deg) scale(1);
+      }
+    }
+
+    .animated-stamp-overlay.slam {
+      animation: rubberStampSlam 0.52s cubic-bezier(0.18, 0.89, 0.32, 1.28) 0.35s forwards;
     }
 
     .share-actions {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 10px;
+      max-width: 560px;
+      margin: 0 auto;
     }
 
     @media (max-width: 520px) {
@@ -318,170 +371,60 @@
       }
     }
 
-    /* Feats of Strength */
-    .matchup-box {
-      border: 2px solid var(--border);
-      padding: 16px;
-      background: #FFFFFF;
-      margin-bottom: 14px;
-    }
-
-    .matchup-vs {
-      display: grid;
-      grid-template-columns: 1fr auto 1fr;
-      align-items: center;
-      gap: 10px;
-      margin-top: 10px;
-    }
-
-    @media (max-width: 560px) {
-      .matchup-vs {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .vote-card-btn {
-      background: var(--card-bg);
-      border: 2px solid var(--border);
-      padding: 12px;
-      text-align: left;
-      cursor: pointer;
-      font-family: 'Courier Prime', monospace;
-      font-size: 0.92rem;
-      font-weight: 700;
-      transition: background 0.15s;
-      position: relative;
-    }
-
-    .vote-card-btn:hover:not(:disabled) {
-      background: #FEE2E2;
-      border-color: var(--accent);
-    }
-
-    .vs-badge {
-      font-family: 'Space Mono', monospace;
-      font-weight: 700;
-      font-size: 0.8rem;
-      background: var(--ink);
-      color: #FFF;
-      padding: 4px 8px;
-      text-align: center;
-    }
-
-    .vote-bar-wrap {
-      margin-top: 8px;
-      font-size: 0.78rem;
-      color: var(--muted);
-    }
-
-    .bar-track {
-      height: 8px;
-      background: #E5E7EB;
-      border: 1px solid var(--border);
-      margin-top: 4px;
-      overflow: hidden;
-    }
-
-    .bar-fill {
-      height: 100%;
-      background: var(--accent);
-      transition: width 0.35s ease;
-    }
-
-    /* Public Docket List */
-    .docket-item {
-      border-bottom: 1.5px solid #D1D5DB;
-      padding: 14px 0;
-    }
-
-    .docket-item:last-child {
-      border-bottom: none;
-    }
-
-    .docket-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-
-    .docket-rank {
-      font-family: 'Space Mono', monospace;
-      font-weight: 700;
-      color: var(--accent);
-      margin-right: 6px;
-    }
-
-    .docket-title {
-      font-weight: 700;
-      font-size: 1.02rem;
-    }
-
-    .docket-rant {
-      font-size: 0.86rem;
-      color: var(--muted);
-      font-style: italic;
-      margin-top: 4px;
-      padding-left: 12px;
-      border-left: 2px solid #9CA3AF;
-    }
-
-    .docket-actions {
-      display: flex;
-      gap: 8px;
-      margin-top: 8px;
-      flex-wrap: wrap;
-    }
-
-    .mini-btn {
-      font-family: 'Space Mono', monospace;
-      font-size: 0.72rem;
-      font-weight: 700;
-      padding: 5px 9px;
-      border: 1.5px solid var(--border);
-      background: #FFFFFF;
-      cursor: pointer;
-      text-transform: uppercase;
-    }
-
-    .mini-btn.cosign:hover {
-      background: var(--ink);
-      color: #FFFFFF;
-    }
-
-    .mini-btn.pardon:hover {
-      background: #DBEAFE;
-    }
-
-    .mini-btn.voted {
-      background: var(--ink);
-      color: #FFFFFF;
-    }
-
-    /* Recent Filings Ticker */
+    /* Recent Public Filings */
     .filing-card {
       background: #FFFFFF;
       border: 1.5px solid var(--border);
-      padding: 12px 14px;
-      margin-bottom: 10px;
-      font-size: 0.88rem;
+      padding: 14px 16px;
+      margin-bottom: 12px;
+    }
+
+    .filing-card:last-child {
+      margin-bottom: 0;
     }
 
     .filing-meta {
       display: flex;
       justify-content: space-between;
-      font-size: 0.75rem;
+      align-items: center;
+      font-size: 0.74rem;
       color: var(--muted);
-      margin-bottom: 6px;
+      border-bottom: 1px solid #E5E7EB;
+      padding-bottom: 6px;
+      margin-bottom: 8px;
       font-family: 'Space Mono', monospace;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .status-pill {
+      border: 1px solid var(--accent);
+      color: var(--accent);
+      font-weight: 700;
+      padding: 1px 6px;
+      font-size: 0.68rem;
+    }
+
+    .filing-list {
+      font-size: 0.92rem;
+      line-height: 1.55;
+    }
+
+    .filing-rant {
+      margin-top: 8px;
+      padding-left: 10px;
+      border-left: 2px solid var(--ink);
+      font-style: italic;
+      font-size: 0.84rem;
+      color: var(--muted);
     }
 
     footer {
       text-align: center;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       color: var(--muted);
-      margin-top: 30px;
+      margin-top: 32px;
+      line-height: 1.6;
     }
 
     footer a {
@@ -498,7 +441,7 @@
       color: #FFFFFF;
       padding: 10px 18px;
       font-family: 'Space Mono', monospace;
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       border: 2px solid var(--accent);
       z-index: 999;
       display: none;
@@ -507,118 +450,127 @@
 </head>
 <body>
 
-  <!-- Top Portal Switcher -->
-  <div class="top-bar">
-    <span id="portalLabel" class="mono-bold">2026 AIRING OF GRIEVANCES PORTAL • DISTRACTION-FREE</span>
-    <div class="mode-switch">
-      <button id="btnFestivus" class="mode-btn active" onclick="setMode('Festivus')">Festivus Edition</button>
-      <button id="btnStandard" class="mode-btn" onclick="setMode('Standard')">Standard Registry</button>
-    </div>
+  <!-- Official Government Notice Strip -->
+  <div class="gov-banner">
+    <span class="gov-dot"></span>
+    <span class="mono-bold">OFFICIAL PUBLIC PORTAL • BUREAU OF PETTY GRIEVANCES &amp; ADMINISTRATIVE NOTICES</span>
   </div>
 
   <div class="container">
-    <!-- Main Header -->
+    <!-- Agency Header -->
     <header>
-      <div class="stamp-tag" id="headerStamp">OFFICIAL PUBLIC RECORD • 2026</div>
-      <h1>Officially On Notice</h1>
-      <p id="headerSub">Submit up to 5 enemies for the public record. Concepts, inanimate objects, and bad habits only. <strong>No real people.</strong></p>
+      <div class="form-meta-strip">
+        <span>FORM OON-1040B (REV. 2026)</span>
+        <span>OMB CONTROL NO. 0000-PETTY</span>
+        <span>FILING FEE: $0.00</span>
+      </div>
+
+      <div class="agency-lockup">
+        <!-- Official Municipal / Federal Style Seal SVG -->
+        <svg class="agency-seal" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Official Seal of the Bureau of Petty Grievances">
+          <circle cx="50" cy="50" r="46" fill="#FAF9F5" stroke="#141413" stroke-width="3.5"/>
+          <circle cx="50" cy="50" r="39" fill="none" stroke="#141413" stroke-width="1.2" stroke-dasharray="3,2"/>
+          <circle cx="50" cy="50" r="26" fill="#1E293B"/>
+          <!-- Scales / Gavel Emblem -->
+          <rect x="48" y="32" width="4" height="34" fill="#FAF9F5"/>
+          <rect x="33" y="38" width="34" height="3" fill="#FAF9F5"/>
+          <polygon points="33,41 28,51 38,51" fill="#B91C1C"/>
+          <polygon points="67,41 62,51 72,51" fill="#B91C1C"/>
+          <rect x="40" y="64" width="20" height="4" fill="#FAF9F5"/>
+          <!-- Stars -->
+          <circle cx="50" cy="17" r="2" fill="#B91C1C"/>
+          <circle cx="23" cy="50" r="2" fill="#141413"/>
+          <circle cx="77" cy="50" r="2" fill="#141413"/>
+          <circle cx="50" cy="83" r="2" fill="#B91C1C"/>
+        </svg>
+
+        <div>
+          <div class="agency-kicker">United States Department of Petty Affairs</div>
+          <h1>Officially On Notice</h1>
+        </div>
+      </div>
+
+      <div class="jurisdiction-box">
+        <strong>STATUTORY JURISDICTION:</strong> Use Form OON-1040B to enter concepts, inanimate objects, institutional policies, and recurring public nuisances into the permanent docket. <em>Private citizens and real individuals are outside agency jurisdiction.</em>
+      </div>
     </header>
 
-    <div class="aluminum-pole-wrap">
-      <div class="aluminum-pole"></div>
-      <span class="pole-label">High Strength-to-Weight Ratio</span>
-      <div class="aluminum-pole"></div>
-    </div>
-
-    <!-- Section 1: File Your Notice -->
+    <!-- Section 1: Single-Column List Builder -->
     <section class="panel">
       <div class="panel-header">
-        <h2>1. File Your Notice</h2>
-        <span class="panel-sub">Zero login required</span>
+        <h2>Part I. Notice of Enemies &amp; Grievances</h2>
+        <span class="panel-sub">ALL FIELDS PUBLIC RECORD</span>
       </div>
 
       <div class="form-group">
-        <label for="authorInput">Filed By (Name or Alias)</label>
-        <input type="text" id="authorInput" placeholder="e.g., Jake P. or Anonymous Citizen" maxlength="40" />
+        <label for="authorInput">1. Petitioner Name or Alias <span class="label-hint">(Appears on official summons)</span></label>
+        <input type="text" id="authorInput" placeholder="e.g., Jake P. or Concerned Taxpayer" maxlength="40" />
       </div>
 
       <div class="form-group">
-        <label>Your Enemies List (Up to 5)</label>
+        <label>2. Respondents Placed On Notice <span class="label-hint">(Enter up to 5 items)</span></label>
+
         <div class="enemy-row">
-          <span class="enemy-num">1</span>
+          <span class="enemy-num">01</span>
           <input type="text" class="enemy-input" id="enemy1" placeholder="Seeing kids take a called 3rd strike" maxlength="70" />
         </div>
+
         <div class="enemy-row">
-          <span class="enemy-num">2</span>
+          <span class="enemy-num">02</span>
           <input type="text" class="enemy-input" id="enemy2" placeholder="Taxes" maxlength="70" />
         </div>
+
         <div class="enemy-row">
-          <span class="enemy-num">3</span>
+          <span class="enemy-num">03</span>
           <input type="text" class="enemy-input" id="enemy3" placeholder="Paper straws" maxlength="70" />
         </div>
+
         <div class="enemy-row">
-          <span class="enemy-num">4</span>
+          <span class="enemy-num">04</span>
           <input type="text" class="enemy-input" id="enemy4" placeholder="How they keep track of time in soccer" maxlength="70" />
         </div>
+
         <div class="enemy-row">
-          <span class="enemy-num">5</span>
+          <span class="enemy-num">05</span>
           <input type="text" class="enemy-input" id="enemy5" placeholder="People who clap when the plane lands" maxlength="70" />
         </div>
       </div>
 
       <div class="form-group">
-        <label for="rantInput">State Your Case (Optional 1-Line Indictment for #1)</label>
+        <label for="rantInput">3. Sworn Statement of Fact <span class="label-hint">(Optional 140-character brief for Item 01)</span></label>
         <textarea id="rantInput" rows="2" maxlength="140" placeholder="Swing the bat. You cannot get a hit with the lumber on your shoulder."></textarea>
       </div>
 
-      <button id="submitBtn" class="btn-primary" onclick="submitNotice()">Issue Official Notice</button>
+      <button id="submitBtn" class="btn-primary" onclick="submitNotice()">Certify &amp; Print Official Notice</button>
 
-      <!-- Shareable Summons Output -->
+      <!-- Printed Summons Output with Animated Stamp -->
       <div id="summonsResult">
-        <canvas id="summonsCanvas" width="800" height="1000"></canvas>
+        <div id="printStage" class="print-stage">
+          <canvas id="summonsCanvas" width="800" height="1000"></canvas>
+          <div id="stampOverlay" class="animated-stamp-overlay">ON NOTICE</div>
+        </div>
+
         <div class="share-actions">
-          <button class="btn-primary" onclick="copyGroupChatText()">Drop in Group Chat (Copy)</button>
-          <button class="btn-secondary" onclick="downloadSummonsCard()">Save Image for Stories</button>
+          <button class="btn-primary" onclick="copyGroupChatText()">Copy Docket Link for Group Chat</button>
+          <button class="btn-secondary" onclick="downloadSummonsCard()">Download Certified PNG</button>
         </div>
       </div>
     </section>
 
-    <!-- Section 2: Feats of Strength -->
+    <!-- Section 2: Recent Public Filings -->
     <section class="panel">
       <div class="panel-header">
-        <h2 id="featsTitle">2. Feats of Strength</h2>
-        <span class="panel-sub">Head-to-head grievance showdowns</span>
-      </div>
-      <div id="matchupsContainer">
-        <p class="panel-sub">Loading active matchups from the docket...</p>
-      </div>
-    </section>
-
-    <!-- Section 3: Public Docket Leaderboard -->
-    <section class="panel">
-      <div class="panel-header">
-        <h2>3. The Public Docket</h2>
-        <span class="panel-sub">Click +Cosign to vote &amp; add to your list</span>
-      </div>
-      <div id="docketContainer">
-        <p class="panel-sub">Loading public grievances...</p>
-      </div>
-    </section>
-
-    <!-- Section 4: Recent Filings -->
-    <section class="panel">
-      <div class="panel-header">
-        <h2>4. Recent Filings</h2>
-        <span class="panel-sub">Latest public notices</span>
+        <h2>Part II. Recent Public Filings</h2>
+        <span class="panel-sub">LIVE DOCKET LOG</span>
       </div>
       <div id="recentContainer">
-        <p class="panel-sub">Loading recent cases...</p>
+        <p class="panel-sub">Retrieving certified filings from archive...</p>
       </div>
     </section>
 
     <footer>
-      <p><strong>OFFICIALLYONNOTICE.COM</strong> • Public Grievance Archive</p>
-      <p style="margin-top: 6px;">A Web project by <a href="https://blog.jakeparrillo.com/" target="_blank" rel="noopener">Jake Parrillo</a></p>
+      <p><strong>OFFICIALLYONNOTICE.COM</strong> • Bureau of Petty Grievances • Form OON-1040B</p>
+      <p>Public Web Project by <a href="https://blog.jakeparrillo.com/" target="_blank" rel="noopener">Jake Parrillo</a></p>
     </footer>
   </div>
 
@@ -626,14 +578,10 @@
 
   <script>
     const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbz4xnFiRCB8NrwKRoFKDhEjwaokh6VurePxM6Mrq23HhG4_1ZxO3LWMmntZdqSGd4E/exec';
-    let currentMode = 'Festivus';
     let lastSubmittedRecord = null;
-    const votedDocket = new Set();
-    const votedMatchups = new Set();
 
-    // Initialize on load
     document.addEventListener('DOMContentLoaded', () => {
-      loadBackendData();
+      loadRecentFilings();
     });
 
     function showToast(msg) {
@@ -644,40 +592,16 @@
       window._toastTimer = setTimeout(() => { t.style.display = 'none'; }, 3200);
     }
 
-    function setMode(mode) {
-      currentMode = mode;
-      document.getElementById('btnFestivus').classList.toggle('active', mode === 'Festivus');
-      document.getElementById('btnStandard').classList.toggle('active', mode === 'Standard');
-
-      if (mode === 'Festivus') {
-        document.body.classList.remove('standard-mode');
-        document.getElementById('portalLabel').textContent = '2026 AIRING OF GRIEVANCES PORTAL • DISTRACTION-FREE';
-        document.getElementById('headerStamp').textContent = '2026 AIRING OF GRIEVANCES';
-        document.getElementById('featsTitle').textContent = '2. Feats of Strength';
-      } else {
-        document.body.classList.add('standard-mode');
-        document.getElementById('portalLabel').textContent = 'DEPARTMENT OF PETTY GRIEVANCES • OFFICIAL REGISTRY';
-        document.getElementById('headerStamp').textContent = 'OFFICIAL PUBLIC RECORD • 2026';
-        document.getElementById('featsTitle').textContent = '2. Head-to-Head Docket';
-      }
-
-      if (lastSubmittedRecord) {
-        renderSummonsCanvas(lastSubmittedRecord);
-      }
-    }
-
-    async function loadBackendData() {
+    async function loadRecentFilings() {
       try {
         const res = await fetch(`${SCRIPT_URL}?action=load`);
         const data = await res.json();
         if (data.status === 'ok') {
-          renderMatchups(data.matchups || []);
-          renderDocket(data.docket || []);
           renderRecentCases(data.recentCases || []);
         }
       } catch (err) {
         console.error('Load error:', err);
-        document.getElementById('docketContainer').innerHTML = '<p class="panel-sub">Unable to reach registry right now. Refresh to try again.</p>';
+        document.getElementById('recentContainer').innerHTML = '<p class="panel-sub">Unable to reach public archive. Refresh to retry.</p>';
       }
     }
 
@@ -688,13 +612,13 @@
       const rant = document.getElementById('rantInput').value.trim();
 
       if (enemies.length === 0) {
-        showToast('Enter at least 1 enemy before issuing a notice.');
+        showToast('Enter at least 1 item in Part I before certifying.');
         return;
       }
 
       const btn = document.getElementById('submitBtn');
       btn.disabled = true;
-      btn.textContent = 'Filing Official Notice...';
+      btn.textContent = 'Stamping & Filing Record...';
 
       try {
         const response = await fetch(SCRIPT_URL, {
@@ -705,143 +629,165 @@
             author,
             enemies,
             rant,
-            mode: currentMode
+            mode: 'Standard'
           })
         });
 
         const result = await response.json();
-        const caseId = result.caseId || 'CASE-' + Math.floor(1000 + Math.random() * 9000);
+        const caseId = result.caseId || 'OON-' + Math.floor(1000 + Math.random() * 9000);
+        const dateFiled = new Date().toLocaleDateString('en-US', {
+          year: 'numeric',
+          month: 'short',
+          day: '2-digit'
+        }).toUpperCase();
 
         lastSubmittedRecord = {
           caseId,
           author,
           enemies,
           rant,
-          mode: currentMode
+          dateFiled
         };
 
         renderSummonsCanvas(lastSubmittedRecord);
-        document.getElementById('summonsResult').style.display = 'block';
-        document.getElementById('summonsResult').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-        showToast(`Notice ${caseId} filed on the public record.`);
-
-        if (result.docket) {
-          renderDocket(result.docket);
-        } else {
-          loadBackendData();
-        }
+        triggerPrintAndStampAnimation();
+        showToast(`Docket ${caseId} certified and entered into the public record.`);
+        loadRecentFilings();
       } catch (err) {
         console.error(err);
-        showToast('Error filing notice. Check connection and retry.');
+        showToast('Transmission error. Check connection and retry.');
       } finally {
         btn.disabled = false;
-        btn.textContent = 'Issue Official Notice';
+        btn.textContent = 'Certify & Print Official Notice';
       }
+    }
+
+    function triggerPrintAndStampAnimation() {
+      const resultBox = document.getElementById('summonsResult');
+      const printStage = document.getElementById('printStage');
+      const stampOverlay = document.getElementById('stampOverlay');
+
+      resultBox.style.display = 'block';
+
+      // Reset animations so repeat submissions slam cleanly
+      printStage.classList.remove('printing');
+      stampOverlay.classList.remove('slam');
+      void printStage.offsetWidth;
+
+      printStage.classList.add('printing');
+      stampOverlay.classList.add('slam');
+
+      resultBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     }
 
     function renderSummonsCanvas(record) {
       const canvas = document.getElementById('summonsCanvas');
       const ctx = canvas.getContext('2d');
-      const isFestivus = record.mode === 'Festivus';
 
-      // Background
-      ctx.fillStyle = isFestivus ? '#E5E7EB' : '#F6F4EE';
+      // Archival Off-White Paper
+      ctx.fillStyle = '#FAF9F5';
       ctx.fillRect(0, 0, 800, 1000);
 
-      // Outer Heavy Border
-      ctx.strokeStyle = '#111111';
+      // Outer Heavy Legal Border
+      ctx.strokeStyle = '#141413';
       ctx.lineWidth = 10;
       ctx.strokeRect(28, 28, 744, 944);
 
-      // Inner Thin Border
+      // Inner Double Rule
       ctx.lineWidth = 2;
       ctx.strokeRect(42, 42, 716, 916);
 
-      // Top Header Banner
-      ctx.fillStyle = '#111111';
-      ctx.fillRect(42, 42, 716, 72);
+      // Navy Federal Header Bar
+      ctx.fillStyle = '#1E293B';
+      ctx.fillRect(42, 42, 716, 82);
       ctx.fillStyle = '#FFFFFF';
-      ctx.font = 'bold 22px "Space Mono", monospace';
-      ctx.textAlign = 'center';
-      ctx.fillText(
-        isFestivus ? '2026 AIRING OF GRIEVANCES • OFFICIAL RECORD' : 'DEPARTMENT OF PETTY GRIEVANCES • SUMMONS',
-        400,
-        86
-      );
-
-      // Case ID & Filed By
-      ctx.fillStyle = '#111111';
-      ctx.textAlign = 'left';
       ctx.font = 'bold 20px "Space Mono", monospace';
-      ctx.fillText(`DOCKET NO: ${record.caseId}`, 72, 165);
-      ctx.fillText(`FILED BY:  ${record.author.toUpperCase()}`, 72, 198);
+      ctx.textAlign = 'center';
+      ctx.fillText('DEPARTMENT OF PETTY AFFAIRS • FORM OON-1040B', 400, 78);
+      ctx.font = '14px "Space Mono", monospace';
+      ctx.fillStyle = '#CBD5E1';
+      ctx.fillText('OFFICIAL PUBLIC DOCKET & ADMINISTRATIVE SUMMONS', 400, 104);
 
-      // Divider
+      // Docket Metadata Grid
+      ctx.fillStyle = '#141413';
+      ctx.textAlign = 'left';
+      ctx.font = 'bold 18px "Space Mono", monospace';
+      ctx.fillText(`DOCKET NO:  ${record.caseId}`, 72, 168);
+      ctx.fillText(`DATE FILED: ${record.dateFiled}`, 455, 168);
+      ctx.fillText(`PETITIONER: ${record.author.toUpperCase()}`, 72, 200);
+
+      // Horizontal Rule
       ctx.beginPath();
-      ctx.moveTo(72, 222);
-      ctx.lineTo(728, 222);
+      ctx.moveTo(72, 224);
+      ctx.lineTo(728, 224);
       ctx.lineWidth = 3;
+      ctx.strokeStyle = '#141413';
       ctx.stroke();
 
-      // Title
-      ctx.font = 'bold 34px "Space Mono", monospace';
-      ctx.fillText('OFFICIALLY ON NOTICE:', 72, 275);
+      // Main Summons Title
+      ctx.font = 'bold 31px "Space Mono", monospace';
+      ctx.fillText('RESPONDENTS PLACED ON NOTICE:', 72, 276);
 
-      // Enemies List
-      let y = 335;
+      // Numbered Items
+      let y = 334;
       record.enemies.forEach((enemy, idx) => {
-        ctx.fillStyle = '#C81E1E';
-        ctx.font = 'bold 26px "Space Mono", monospace';
+        ctx.fillStyle = '#B91C1C';
+        ctx.font = 'bold 25px "Space Mono", monospace';
         ctx.fillText(`0${idx + 1}.`, 72, y);
 
-        ctx.fillStyle = '#111111';
-        ctx.font = 'bold 25px "Courier Prime", monospace';
+        ctx.fillStyle = '#141413';
+        ctx.font = 'bold 24px "Courier Prime", monospace';
         const lines = wrapText(ctx, enemy, 580);
         lines.forEach((line, lIdx) => {
-          ctx.fillText(line, 135, y + (lIdx * 32));
+          ctx.fillText(line, 134, y + (lIdx * 31));
         });
-        y += Math.max(56, lines.length * 34 + 22);
+        y += Math.max(54, lines.length * 33 + 20);
       });
 
-      // Featured Rant Box
+      // Sworn Statement Box
       if (record.rant) {
-        y = Math.max(y + 10, 680);
-        ctx.fillStyle = '#FFFFFF';
-        ctx.fillRect(72, y, 656, 125);
-        ctx.strokeStyle = '#111111';
+        y = Math.max(y + 10, 675);
+        ctx.fillStyle = '#F1EFE8';
+        ctx.fillRect(72, y, 656, 124);
+        ctx.strokeStyle = '#141413';
         ctx.lineWidth = 2;
-        ctx.strokeRect(72, y, 656, 125);
+        ctx.strokeRect(72, y, 656, 124);
 
-        ctx.fillStyle = '#C81E1E';
-        ctx.font = 'bold 16px "Space Mono", monospace';
-        ctx.fillText('SWORN STATEMENT:', 90, y + 30);
+        ctx.fillStyle = '#B91C1C';
+        ctx.font = 'bold 15px "Space Mono", monospace';
+        ctx.fillText('SWORN STATEMENT OF FACT:', 90, y + 28);
 
-        ctx.fillStyle = '#111111';
-        ctx.font = 'italic 20px "Courier Prime", monospace';
+        ctx.fillStyle = '#141413';
+        ctx.font = 'italic 19px "Courier Prime", monospace';
         const rantLines = wrapText(ctx, `"${record.rant}"`, 620).slice(0, 3);
         rantLines.forEach((line, i) => {
-          ctx.fillText(line, 90, y + 60 + (i * 26));
+          ctx.fillText(line, 90, y + 58 + (i * 25));
         });
       }
 
-      // Red SERVED Stamp
+      // Baked-in Rubber Stamp on Downloaded PNG (matches overlay position)
       ctx.save();
-      ctx.translate(610, 865);
+      ctx.translate(605, 868);
       ctx.rotate(-12 * Math.PI / 180);
-      ctx.strokeStyle = '#C81E1E';
+      ctx.strokeStyle = '#B91C1C';
       ctx.lineWidth = 6;
-      ctx.strokeRect(-110, -36, 220, 64);
-      ctx.fillStyle = '#C81E1E';
-      ctx.font = 'bold 38px "Space Mono", monospace';
+      ctx.strokeRect(-124, -36, 248, 66);
+      ctx.lineWidth = 2;
+      ctx.strokeRect(-118, -30, 236, 54);
+      ctx.fillStyle = '#B91C1C';
+      ctx.font = 'bold 31px "Space Mono", monospace';
       ctx.textAlign = 'center';
-      ctx.fillText('SERVED', 0, 10);
+      ctx.fillText('ON NOTICE', 0, 9);
       ctx.restore();
 
-      // Footer URL
-      ctx.fillStyle = '#111111';
+      // Official Footer
+      ctx.fillStyle = '#141413';
       ctx.textAlign = 'left';
-      ctx.font = 'bold 20px "Space Mono", monospace';
-      ctx.fillText('officiallyonnotice.com', 72, 918);
+      ctx.font = 'bold 19px "Space Mono", monospace';
+      ctx.fillText('officiallyonnotice.com', 72, 900);
+      ctx.fillStyle = '#575652';
+      ctx.font = 'bold 14px "Space Mono", monospace';
+      ctx.fillText('CERTIFIED PUBLIC RECORD • FORM OON-1040B', 72, 926);
     }
 
     function wrapText(ctx, text, maxWidth) {
@@ -864,9 +810,9 @@
     function copyGroupChatText() {
       if (!lastSubmittedRecord) return;
       const listPreview = lastSubmittedRecord.enemies.slice(0, 3).join(', ');
-      const shareText = `I just placed ${listPreview} OFFICIALLY ON NOTICE (${lastSubmittedRecord.caseId}).\n\nFile your 2026 Airing of Grievances:\nhttps://officiallyonnotice.com`;
+      const shareText = `OFFICIAL NOTICE (${lastSubmittedRecord.caseId}): I have formally placed ${listPreview} ON NOTICE with the Department of Petty Affairs.\n\nFile your own Form OON-1040B:\nhttps://officiallyonnotice.com`;
       navigator.clipboard.writeText(shareText).then(() => {
-        showToast('Copied to clipboard! Paste into your group chat.');
+        showToast('Summons summary copied! Paste into your group chat.');
       });
     }
 
@@ -878,152 +824,29 @@
       link.click();
     }
 
-    function renderMatchups(matchups) {
-      const container = document.getElementById('matchupsContainer');
-      if (!matchups.length) {
-        container.innerHTML = '<p class="panel-sub">No active matchups right now.</p>';
-        return;
-      }
-
-      container.innerHTML = matchups.slice(0, 2).map(m => {
-        const total = (m.votesA + m.votesB) || 1;
-        const pctA = Math.round((m.votesA / total) * 100);
-        const pctB = 100 - pctA;
-        const hasVoted = votedMatchups.has(m.id);
-
-        return `
-          <div class="matchup-box" id="match-${m.id}">
-            <div style="font-size:0.75rem; font-weight:700; color:var(--accent); text-transform:uppercase;">Which deserves to be pinned?</div>
-            <div class="matchup-vs">
-              <button class="vote-card-btn" ${hasVoted ? 'disabled' : ''} onclick="voteMatchup('${m.id}', 'A')">
-                ${escapeHtml(m.optionA)}
-                ${hasVoted ? `<div class="vote-bar-wrap">${pctA}% (${m.votesA} votes)<div class="bar-track"><div class="bar-fill" style="width:${pctA}%"></div></div></div>` : ''}
-              </button>
-              <div class="vs-badge">VS</div>
-              <button class="vote-card-btn" ${hasVoted ? 'disabled' : ''} onclick="voteMatchup('${m.id}', 'B')">
-                ${escapeHtml(m.optionB)}
-                ${hasVoted ? `<div class="vote-bar-wrap">${pctB}% (${m.votesB} votes)<div class="bar-track"><div class="bar-fill" style="width:${pctB}%"></div></div></div>` : ''}
-              </button>
-            </div>
-          </div>
-        `;
-      }).join('');
-    }
-
-    async function voteMatchup(matchupId, choice) {
-      if (votedMatchups.has(matchupId)) return;
-      votedMatchups.add(matchupId);
-      showToast('Feat of Strength vote recorded!');
-
-      try {
-        const res = await fetch(SCRIPT_URL, {
-          method: 'POST',
-          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify({ action: 'vote_matchup', matchupId, choice })
-        });
-        const data = await res.json();
-        if (data.status === 'ok') {
-          loadBackendData();
-        }
-      } catch (e) {
-        console.error(e);
-      }
-    }
-
-    function renderDocket(docket) {
-      const container = document.getElementById('docketContainer');
-      if (!docket.length) {
-        container.innerHTML = '<p class="panel-sub">No grievances on the docket yet.</p>';
-        return;
-      }
-
-      container.innerHTML = docket.slice(0, 15).map((item, idx) => {
-        const isCosigned = votedDocket.has(item.key + '_cosign');
-        const pardonLabel = currentMode === 'Festivus' ? 'Festivus Miracle' : 'Pardon';
-
-        return `
-          <div class="docket-item">
-            <div class="docket-top">
-              <div>
-                <span class="docket-rank">#${idx + 1}</span>
-                <span class="docket-title">${escapeHtml(item.name)}</span>
-              </div>
-              <span class="mono-bold" style="font-size:0.82rem;">${item.cosigns} COSIGNS</span>
-            </div>
-            ${item.rant ? `<div class="docket-rant">"${escapeHtml(item.rant)}"</div>` : ''}
-            <div class="docket-actions">
-              <button class="mini-btn cosign ${isCosigned ? 'voted' : ''}" onclick="cosignAndAdd('${escapeJs(item.name)}', '${escapeJs(item.key)}', this)">
-                + Cosign &amp; Add to List
-              </button>
-              <button class="mini-btn pardon" onclick="pardonEnemy('${escapeJs(item.name)}', '${escapeJs(item.key)}', this)">
-                ${pardonLabel} (${item.pardons})
-              </button>
-            </div>
-          </div>
-        `;
-      }).join('');
-    }
-
-    function cosignAndAdd(displayName, key, btnEl) {
-      // Drop into next empty slot in user's list
-      const inputs = Array.from(document.querySelectorAll('.enemy-input'));
-      const alreadyInList = inputs.some(i => i.value.trim().toLowerCase() === displayName.toLowerCase());
-      if (!alreadyInList) {
-        const emptySlot = inputs.find(i => !i.value.trim());
-        if (emptySlot) {
-          emptySlot.value = displayName;
-          showToast(`Added "${displayName}" to your list & cosigned!`);
-        } else {
-          showToast(`Cosigned "${displayName}"! (Your 5 slots are full)`);
-        }
-      } else {
-        showToast(`Cosigned "${displayName}"!`);
-      }
-
-      if (votedDocket.has(key + '_cosign')) return;
-      votedDocket.add(key + '_cosign');
-      btnEl.classList.add('voted');
-
-      fetch(SCRIPT_URL, {
-        method: 'POST',
-        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify({ action: 'vote_docket', enemy: displayName, type: 'cosign' })
-      }).then(() => loadBackendData());
-    }
-
-    function pardonEnemy(displayName, key, btnEl) {
-      if (votedDocket.has(key + '_pardon')) return;
-      votedDocket.add(key + '_pardon');
-      showToast(currentMode === 'Festivus' ? `Declared a Festivus Miracle for "${displayName}"!` : `Pardoned "${displayName}".`);
-
-      fetch(SCRIPT_URL, {
-        method: 'POST',
-        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify({ action: 'vote_docket', enemy: displayName, type: 'pardon' })
-      }).then(() => loadBackendData());
-    }
-
     function renderRecentCases(cases) {
       const container = document.getElementById('recentContainer');
-      if (!cases.length) return;
+      if (!cases.length) {
+        container.innerHTML = '<p class="panel-sub">No certified filings on the docket yet.</p>';
+        return;
+      }
 
-      container.innerHTML = cases.slice(0, 5).map(c => `
+      container.innerHTML = cases.slice(0, 8).map(c => `
         <div class="filing-card">
           <div class="filing-meta">
-            <span><strong>${escapeHtml(c.caseId)}</strong> • FILED BY ${escapeHtml(c.author.toUpperCase())}</span>
-            <span>${escapeHtml(c.mode.toUpperCase())}</span>
+            <span><strong>${escapeHtml(c.caseId)}</strong> • PETITIONER: ${escapeHtml(c.author.toUpperCase())}</span>
+            <span class="status-pill">ON NOTICE</span>
           </div>
-          <div>${c.enemies.map((e, i) => `<strong>${i + 1}.</strong> ${escapeHtml(e)}`).join(' &nbsp;•&nbsp; ')}</div>
+          <div class="filing-list">
+            ${c.enemies.map((e, i) => `<strong>0${i + 1}.</strong> ${escapeHtml(e)}`).join(' &nbsp;•&nbsp; ')}
+          </div>
+          ${c.rant ? `<div class="filing-rant">"${escapeHtml(c.rant)}"</div>` : ''}
         </div>
       `).join('');
     }
 
     function escapeHtml(str) {
       return String(str).replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
-    }
-
-    function escapeJs(str) {
-      return String(str).replace(/\\/g, '\\\\').replace(/'/g, "\\'");
     }
   </script>
 </body>
