@@ -3,9 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Officially On Notice | Federal Bureau of Petty Grievances</title>
-  <meta name="description" content="Form OON-1040B: Place concepts, inanimate objects, and bad habits officially on notice for the public record." />
+  <title>Officially On Notice | The Petty Registry</title>
+  <meta name="description" content="Form PR-1223: File concepts, inanimate objects, and recurring nuisances into The Petty Registry." />
   
+  <!-- Inline SVG Favicon: Petty Registry Exclamation & Seal -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%231E293B' stroke='%23FAF9F5' stroke-width='3'/%3E%3Crect x='28' y='14' width='8' height='24' rx='2' fill='%23FAF9F5'/%3E%3Ccircle cx='32' cy='46' r='4.5' fill='%23DC2626'/%3E%3C/svg%3E" />
+
   <!-- Google Fonts: Space Mono & Courier Prime -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -20,6 +23,7 @@
       --accent: #B91C1C;
       --accent-dark: #881313;
       --navy: #1E293B;
+      --gold: #B45309;
       --border: #141413;
       --shadow: 4px 4px 0px #141413;
     }
@@ -48,7 +52,7 @@
       padding: 12px 12px;
     }
 
-    /* VIEW 1: HOME / INTRO SCREEN */
+    /* VIEW 1: INTRO / HOME SCREEN */
     #homeScreen {
       min-height: calc(100dvh - 24px);
       display: flex;
@@ -84,11 +88,12 @@
       text-align: center;
       gap: 10px;
       margin-bottom: 14px;
+      cursor: pointer;
     }
 
     .agency-seal {
-      width: 66px;
-      height: 66px;
+      width: 68px;
+      height: 68px;
     }
 
     .agency-kicker {
@@ -102,7 +107,7 @@
     }
 
     .home-card h1 {
-      font-size: clamp(1.65rem, 6vw, 2.3rem);
+      font-size: clamp(1.7rem, 6vw, 2.35rem);
       letter-spacing: -0.8px;
       line-height: 1.06;
       text-transform: uppercase;
@@ -141,11 +146,6 @@
       box-shadow: 1px 1px 0px var(--border);
     }
 
-    .btn-primary:disabled {
-      opacity: 0.6;
-      cursor: not-allowed;
-    }
-
     .home-secondary-link {
       display: block;
       text-align: center;
@@ -174,6 +174,7 @@
       margin-bottom: 20px;
     }
 
+    /* Clickable Header to return to Intro */
     .compact-header {
       display: flex;
       justify-content: space-between;
@@ -184,36 +185,40 @@
       gap: 8px;
     }
 
-    .compact-title-wrap {
+    .clickable-brand {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 9px;
+      cursor: pointer;
+      text-decoration: none;
+      color: var(--ink);
+    }
+
+    .clickable-brand:hover h2 {
+      color: var(--accent);
     }
 
     .mini-seal {
-      width: 28px;
-      height: 28px;
+      width: 30px;
+      height: 30px;
       flex-shrink: 0;
     }
 
     .compact-header h2 {
-      font-size: 0.96rem;
+      font-size: 0.94rem;
       text-transform: uppercase;
-      line-height: 1.1;
+      line-height: 1.05;
     }
 
-    .back-btn {
-      background: #FFFFFF;
-      border: 1.5px solid var(--border);
-      font-size: 0.68rem;
-      font-weight: 700;
-      padding: 4px 8px;
-      cursor: pointer;
+    .compact-sub {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.62rem;
+      color: var(--muted);
       text-transform: uppercase;
-      flex-shrink: 0;
+      letter-spacing: 0.5px;
     }
 
-    /* Tight Form Controls to Fit 100dvh on Mobile */
+    /* Tight Form Controls */
     .form-group {
       margin-bottom: 9px;
     }
@@ -234,8 +239,8 @@
       text-transform: uppercase;
     }
 
-    .suggest-btn {
-      background: #1E293B;
+    .suggest-toggle-btn {
+      background: var(--navy);
       color: #FFFFFF;
       border: 1.5px solid var(--border);
       padding: 3px 8px;
@@ -246,7 +251,7 @@
       letter-spacing: 0.3px;
     }
 
-    .suggest-btn:hover {
+    .suggest-toggle-btn:hover, .suggest-toggle-btn.active {
       background: var(--accent);
     }
 
@@ -272,6 +277,13 @@
       align-items: center;
       gap: 6px;
       margin-bottom: 6px;
+      border: 1.5px dashed transparent;
+      transition: background-color 0.15s, border-color 0.15s;
+    }
+
+    .enemy-row.drag-over {
+      border-color: var(--accent);
+      background: #FEE2E2;
     }
 
     .enemy-num {
@@ -297,8 +309,161 @@
       animation: slotFlash 0.45s ease-out;
     }
 
+    /* Suggestions Drawer Below Form */
+    #suggestionsDrawer {
+      display: none;
+      margin-top: 12px;
+      padding: 10px;
+      background: #F1EFE8;
+      border: 1.5px solid var(--border);
+    }
+
+    .drawer-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .shuffle-link {
+      background: none;
+      border: none;
+      color: var(--accent);
+      font-family: 'Space Mono', monospace;
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-decoration: underline;
+      cursor: pointer;
+    }
+
+    .suggestion-chips {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .sug-chip {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #FFFFFF;
+      border: 1.5px solid var(--border);
+      padding: 6px 10px;
+      font-size: 0.84rem;
+      cursor: grab;
+      gap: 8px;
+    }
+
+    .sug-chip:active {
+      cursor: grabbing;
+    }
+
+    .sug-add-btn {
+      background: var(--ink);
+      color: #FFFFFF;
+      border: none;
+      font-family: 'Space Mono', monospace;
+      font-weight: 700;
+      font-size: 0.82rem;
+      width: 26px;
+      height: 24px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .sug-add-btn:hover {
+      background: var(--accent);
+    }
+
+    /* Printed Summons Stage & Single Stamp Animation */
+    #summonsResult {
+      display: none;
+      margin-top: 18px;
+      padding-top: 16px;
+      border-top: 2px dashed var(--border);
+    }
+
+    .print-stage {
+      position: relative;
+      max-width: 540px;
+      margin: 0 auto 14px auto;
+      overflow: hidden;
+      border: 2px solid var(--border);
+      box-shadow: var(--shadow);
+      background: #FAF9F5;
+    }
+
+    @keyframes documentStampImpact {
+      0% {
+        opacity: 0;
+        transform: scale(1.18);
+      }
+      55% {
+        opacity: 1;
+        transform: scale(0.985);
+      }
+      78% {
+        transform: scale(1.005);
+      }
+      100% {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    .print-stage.stamped-once {
+      animation: documentStampImpact 0.42s cubic-bezier(0.18, 0.89, 0.32, 1.28) forwards;
+    }
+
+    #summonsCanvas {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* Share & Print Citation Buttons */
+    .share-actions {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+      max-width: 540px;
+      margin: 0 auto;
+    }
+
+    .share-sub-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    @media (max-width: 440px) {
+      .share-sub-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
     .btn-secondary {
       background: #FFFFFF;
+      color: var(--ink);
+      border: 2px solid var(--border);
+      box-shadow: 2px 2px 0px var(--border);
+      padding: 11px 10px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+
+    .btn-secondary:hover {
+      background: #F3F4F6;
+    }
+
+    .btn-citation {
+      background: #FEF3C7;
       color: var(--ink);
       border: 2px solid var(--border);
       box-shadow: 2px 2px 0px var(--border);
@@ -309,105 +474,11 @@
       cursor: pointer;
     }
 
-    .btn-secondary:hover {
-      background: #F3F4F6;
+    .btn-citation:hover {
+      background: #FDE68A;
     }
 
-    /* Printed Summons Stage & Animated Rubber Stamp */
-    #summonsResult {
-      display: none;
-      margin-top: 18px;
-      padding-top: 16px;
-      border-top: 2px dashed var(--border);
-    }
-
-    .print-stage {
-      position: relative;
-      max-width: 520px;
-      margin: 0 auto 14px auto;
-      overflow: hidden;
-      border: 2px solid var(--border);
-      box-shadow: var(--shadow);
-      background: #FAF9F5;
-    }
-
-    @keyframes paperEject {
-      0% {
-        opacity: 0;
-        transform: translateY(-24px);
-      }
-      100% {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-
-    .print-stage.printing {
-      animation: paperEject 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-    }
-
-    #summonsCanvas {
-      width: 100%;
-      height: auto;
-      display: block;
-    }
-
-    .animated-stamp-overlay {
-      position: absolute;
-      right: 7%;
-      bottom: 8.5%;
-      border: 4px solid var(--accent);
-      color: var(--accent);
-      background: rgba(250, 249, 245, 0.9);
-      padding: 5px 12px;
-      font-family: 'Space Mono', monospace;
-      font-weight: 700;
-      font-size: clamp(0.95rem, 3vw, 1.3rem);
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      pointer-events: none;
-      opacity: 0;
-      transform: rotate(-12deg) scale(2.8);
-      box-shadow: inset 0 0 0 2px var(--accent);
-    }
-
-    @keyframes rubberStampSlam {
-      0% {
-        opacity: 0;
-        transform: rotate(-18deg) scale(3.1);
-      }
-      60% {
-        opacity: 1;
-        transform: rotate(-11deg) scale(0.92);
-      }
-      80% {
-        transform: rotate(-12.5deg) scale(1.04);
-      }
-      100% {
-        opacity: 0.96;
-        transform: rotate(-12deg) scale(1);
-      }
-    }
-
-    .animated-stamp-overlay.slam {
-      animation: rubberStampSlam 0.52s cubic-bezier(0.18, 0.89, 0.32, 1.28) 0.35s forwards;
-    }
-
-    .share-actions {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      max-width: 520px;
-      margin: 0 auto;
-    }
-
-    @media (max-width: 480px) {
-      .share-actions {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    /* Recent Public Filings */
+    /* Recent Public Filings + Cosign Counters */
     .panel-header {
       display: flex;
       justify-content: space-between;
@@ -433,11 +504,32 @@
       background: #FFFFFF;
       border: 1.5px solid var(--border);
       padding: 12px 14px;
-      margin-bottom: 10px;
+      margin-bottom: 12px;
+      position: relative;
+    }
+
+    .filing-card.top-cosigned {
+      border: 2px solid var(--border);
+      box-shadow: 3px 3px 0px var(--gold);
+      background: #FFFDF7;
     }
 
     .filing-card:last-child {
       margin-bottom: 0;
+    }
+
+    .top-badge-strip {
+      display: inline-block;
+      background: #FEF3C7;
+      border: 1.5px solid var(--gold);
+      color: #92400E;
+      font-family: 'Space Mono', monospace;
+      font-weight: 700;
+      font-size: 0.66rem;
+      padding: 2px 8px;
+      margin-bottom: 8px;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
     }
 
     .filing-meta {
@@ -476,6 +568,49 @@
       color: var(--muted);
     }
 
+    .filing-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 10px;
+      padding-top: 8px;
+      border-top: 1px dashed #D1D5DB;
+    }
+
+    .cosign-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--paper-bg);
+      color: var(--ink);
+      border: 1.5px solid var(--border);
+      padding: 4px 10px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background-color 0.12s, color 0.12s;
+    }
+
+    .cosign-btn:hover:not(:disabled) {
+      background: var(--ink);
+      color: #FFFFFF;
+    }
+
+    .cosign-btn.cosigned {
+      background: var(--accent);
+      color: #FFFFFF;
+      border-color: var(--border);
+      cursor: default;
+    }
+
+    .cosign-count-tag {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
     footer {
       text-align: center;
       font-size: 0.76rem;
@@ -507,6 +642,95 @@
       overflow: hidden;
       text-overflow: ellipsis;
     }
+
+    /* PRINTABLE DESK CITATION STYLES (Hidden on Screen, Active on Print) */
+    #printableCitationSheet {
+      display: none;
+    }
+
+    @media print {
+      body {
+        background: #FFFFFF !important;
+        padding: 0 !important;
+      }
+      .container, .toast {
+        display: none !important;
+      }
+      #printableCitationSheet {
+        display: block !important;
+        width: 4.25in;
+        margin: 0.25in auto;
+        border: 3px solid #000000;
+        padding: 16px;
+        font-family: 'Courier Prime', monospace;
+        color: #000000;
+        background: #FFFFFF;
+      }
+      .cite-header {
+        background: #000000;
+        color: #FFFFFF;
+        text-align: center;
+        padding: 8px;
+        font-family: 'Space Mono', monospace;
+        margin-bottom: 10px;
+      }
+      .cite-header h3 {
+        font-size: 15px;
+        letter-spacing: 1px;
+      }
+      .cite-header p {
+        font-size: 10px;
+        margin-top: 2px;
+      }
+      .cite-meta {
+        display: flex;
+        justify-content: space-between;
+        font-family: 'Space Mono', monospace;
+        font-size: 10px;
+        font-weight: 700;
+        border-bottom: 2px solid #000000;
+        padding-bottom: 6px;
+        margin-bottom: 10px;
+      }
+      .cite-box-title {
+        font-family: 'Space Mono', monospace;
+        font-weight: 700;
+        font-size: 12px;
+        text-transform: uppercase;
+        margin-bottom: 8px;
+        text-decoration: underline;
+      }
+      .cite-item {
+        font-size: 13px;
+        font-weight: 700;
+        margin-bottom: 6px;
+        line-height: 1.3;
+      }
+      .cite-rant {
+        margin-top: 10px;
+        border: 1.5px solid #000000;
+        padding: 8px;
+        font-size: 11px;
+        font-style: italic;
+      }
+      .cite-checks {
+        margin-top: 10px;
+        font-family: 'Space Mono', monospace;
+        font-size: 9.5px;
+        line-height: 1.5;
+        border-top: 1px dashed #000000;
+        padding-top: 8px;
+      }
+      .cite-footer {
+        margin-top: 12px;
+        border-top: 2px solid #000000;
+        padding-top: 6px;
+        text-align: center;
+        font-family: 'Space Mono', monospace;
+        font-size: 9.5px;
+        font-weight: 700;
+      }
+    }
   </style>
 </head>
 <body>
@@ -517,43 +741,38 @@
     <section id="homeScreen">
       <div class="home-card">
         <div class="form-meta-strip">
-          <span>FORM OON-1040B</span>
-          <span>OMB NO. 0000-PETTY</span>
+          <span>FORM PR-1223</span>
+          <span>THE PETTY REGISTRY</span>
           <span>FEE: $0.00</span>
         </div>
 
-        <div class="agency-lockup">
-          <svg class="agency-seal" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Official Seal of the Bureau of Petty Grievances">
+        <div class="agency-lockup" onclick="openFilingForm()">
+          <!-- Petty Registry Seal SVG -->
+          <svg class="agency-seal" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The Petty Registry Official Seal">
             <circle cx="50" cy="50" r="46" fill="#FAF9F5" stroke="#141413" stroke-width="3.5"/>
             <circle cx="50" cy="50" r="39" fill="none" stroke="#141413" stroke-width="1.2" stroke-dasharray="3,2"/>
-            <circle cx="50" cy="50" r="26" fill="#1E293B"/>
-            <rect x="48" y="32" width="4" height="34" fill="#FAF9F5"/>
-            <rect x="33" y="38" width="34" height="3" fill="#FAF9F5"/>
-            <polygon points="33,41 28,51 38,51" fill="#B91C1C"/>
-            <polygon points="67,41 62,51 72,51" fill="#B91C1C"/>
-            <rect x="40" y="64" width="20" height="4" fill="#FAF9F5"/>
-            <circle cx="50" cy="17" r="2" fill="#B91C1C"/>
-            <circle cx="23" cy="50" r="2" fill="#141413"/>
-            <circle cx="77" cy="50" r="2" fill="#141413"/>
-            <circle cx="50" cy="83" r="2" fill="#B91C1C"/>
+            <circle cx="50" cy="50" r="31" fill="#1E293B"/>
+            <rect x="41" y="22" width="18" height="6" rx="1.5" fill="#B91C1C"/>
+            <rect x="45.5" y="33" width="9" height="25" rx="1.5" fill="#FAF9F5"/>
+            <circle cx="50" cy="67" r="5" fill="#B91C1C"/>
           </svg>
 
           <div>
-            <div class="agency-kicker">Department of Petty Affairs</div>
+            <div class="agency-kicker">The Petty Registry • Official Portal</div>
             <h1>Officially On Notice</h1>
           </div>
         </div>
 
         <div class="jurisdiction-box">
-          <strong>STATUTORY JURISDICTION:</strong> Enter concepts, inanimate objects, institutional policies, and recurring public nuisances into the permanent record. <em>Real people are outside agency jurisdiction.</em>
+          <strong>PUBLIC NOTICE:</strong> File Form PR-1223 to enter concepts, inanimate objects, institutional policies, and recurring nuisances into <strong>The Petty Registry</strong>. <em>Real people are outside registry jurisdiction.</em>
         </div>
 
         <button class="btn-primary" onclick="openFilingForm()">
-          File an Official Notice (It's Free &amp; Petty) &rarr;
+          Put Something On Notice (It's Free &amp; Petty) &rarr;
         </button>
 
         <button class="home-secondary-link" onclick="openFilingForm(true)">
-          Inspect Recent Public Filings &darr;
+          Browse Recent Filings in The Petty Registry &darr;
         </button>
       </div>
     </section>
@@ -562,52 +781,54 @@
     <div id="formScreen">
       <section class="panel">
         <div class="compact-header">
-          <div class="compact-title-wrap">
+          <div class="clickable-brand" onclick="showHomeScreen()" title="Back to Intro">
             <svg class="mini-seal" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
-              <circle cx="50" cy="50" r="46" fill="#FAF9F5" stroke="#141413" stroke-width="5"/>
-              <circle cx="50" cy="50" r="28" fill="#1E293B"/>
-              <rect x="48" y="32" width="4" height="34" fill="#FAF9F5"/>
-              <rect x="33" y="38" width="34" height="3" fill="#FAF9F5"/>
-              <polygon points="33,41 28,51 38,51" fill="#B91C1C"/>
-              <polygon points="67,41 62,51 72,51" fill="#B91C1C"/>
+              <circle cx="50" cy="50" r="46" fill="#FAF9F5" stroke="#141413" stroke-width="4"/>
+              <circle cx="50" cy="50" r="33" fill="#1E293B"/>
+              <rect x="41" y="21" width="18" height="6" rx="1.5" fill="#B91C1C"/>
+              <rect x="45.5" y="33" width="9" height="25" rx="1.5" fill="#FAF9F5"/>
+              <circle cx="50" cy="67" r="5" fill="#B91C1C"/>
             </svg>
-            <h2>Form OON-1040B • Notice</h2>
+            <div>
+              <h2>Officially On Notice</h2>
+              <div class="compact-sub">The Petty Registry • Form PR-1223</div>
+            </div>
           </div>
-          <button type="button" class="back-btn" onclick="showHomeScreen()">&larr; Intro</button>
+          <span class="panel-sub" style="cursor:pointer; text-decoration:underline;" onclick="showHomeScreen()">Home</span>
         </div>
 
         <div class="form-group">
           <label for="authorInput">1. Petitioner Name or Alias</label>
-          <input type="text" id="authorInput" placeholder="e.g., Jake P. or Concerned Taxpayer" maxlength="40" />
+          <input type="text" id="authorInput" placeholder="e.g., Jake P. or Turd Ferguson" maxlength="40" />
         </div>
 
         <div class="form-group">
           <div class="label-row">
-            <label>2. Respondents On Notice (Up to 5)</label>
-            <button type="button" class="suggest-btn" onclick="suggestNextEnemy()">+ Suggest One</button>
+            <label>2. Who's Going On Notice (Up to 5)</label>
+            <button type="button" id="suggestToggleBtn" class="suggest-toggle-btn" onclick="toggleSuggestions()">Need Inspiration?</button>
           </div>
 
-          <div class="enemy-row">
+          <div class="enemy-row" data-slot="0">
             <span class="enemy-num">01</span>
             <input type="text" class="enemy-input" id="enemy1" placeholder="Seeing kids take a called 3rd strike" maxlength="70" />
           </div>
 
-          <div class="enemy-row">
+          <div class="enemy-row" data-slot="1">
             <span class="enemy-num">02</span>
             <input type="text" class="enemy-input" id="enemy2" placeholder="Taxes" maxlength="70" />
           </div>
 
-          <div class="enemy-row">
+          <div class="enemy-row" data-slot="2">
             <span class="enemy-num">03</span>
             <input type="text" class="enemy-input" id="enemy3" placeholder="Paper straws" maxlength="70" />
           </div>
 
-          <div class="enemy-row">
+          <div class="enemy-row" data-slot="3">
             <span class="enemy-num">04</span>
             <input type="text" class="enemy-input" id="enemy4" placeholder="How they keep track of time in soccer" maxlength="70" />
           </div>
 
-          <div class="enemy-row">
+          <div class="enemy-row" data-slot="4">
             <span class="enemy-num">05</span>
             <input type="text" class="enemy-input" id="enemy5" placeholder="People who clap when the plane lands" maxlength="70" />
           </div>
@@ -615,42 +836,78 @@
 
         <div class="form-group">
           <label for="rantInput">3. Sworn Statement (Optional for 01)</label>
-          <input type="text" id="rantInput" maxlength="140" placeholder="Swing the bat. You can't hit with it on your shoulder." />
+          <input type="text" id="rantInput" maxlength="140" placeholder="Swing the bat, Brayden. You can't get a hit with the lumber on your shoulder." />
         </div>
 
-        <button id="submitBtn" class="btn-primary" onclick="submitNotice()">Certify &amp; Stamp Official Notice</button>
+        <button id="submitBtn" class="btn-primary" onclick="submitNotice()">File in The Petty Registry</button>
 
-        <!-- Printed Summons Output with Animated Stamp -->
+        <!-- Suggestions Drawer Below Form (Tap + or Drag into any box) -->
+        <div id="suggestionsDrawer">
+          <div class="drawer-top">
+            <span>TAP + OR DRAG INTO ANY BOX:</span>
+            <button type="button" class="shuffle-link" onclick="renderSuggestionBatch()">More Ideas &#8635;</button>
+          </div>
+          <div id="suggestionChips" class="suggestion-chips"></div>
+        </div>
+
+        <!-- Printed Summons Output with Single Stamp Animation -->
         <div id="summonsResult">
           <div id="printStage" class="print-stage">
-            <canvas id="summonsCanvas" width="800" height="1000"></canvas>
-            <div id="stampOverlay" class="animated-stamp-overlay">ON NOTICE</div>
+            <canvas id="summonsCanvas" width="800" height="1040"></canvas>
           </div>
 
           <div class="share-actions">
-            <button class="btn-primary" onclick="copyGroupChatText()">Copy for Group Chat</button>
-            <button class="btn-secondary" onclick="downloadSummonsCard()">Save Official PNG</button>
+            <button class="btn-primary" onclick="copyGroupChatText()">Drop in the Group Chat</button>
+            <div class="share-sub-row">
+              <button class="btn-secondary" onclick="shareToInstagramStories()">Post to Instagram Stories</button>
+              <button class="btn-secondary" onclick="shareToX()">Post to X</button>
+            </div>
+            <button class="btn-citation" onclick="printDeskCitation()">&#128424; Print Desk Citation (Ticket Slip)</button>
           </div>
         </div>
       </section>
 
-      <!-- Recent Public Filings -->
+      <!-- Recent Public Filings with +1 Cosign & Most Cosigned Badge -->
       <section id="docketSection" class="panel">
         <div class="panel-header">
           <h2>Recent Public Filings</h2>
-          <span class="panel-sub">LIVE DOCKET</span>
+          <span class="panel-sub">THE PETTY REGISTRY</span>
         </div>
         <div id="recentContainer">
-          <p class="panel-sub">Retrieving certified filings from archive...</p>
+          <p class="panel-sub">Retrieving certified filings from The Petty Registry...</p>
         </div>
       </section>
 
       <footer>
-        <p><strong>OFFICIALLYONNOTICE.COM</strong> • Bureau of Petty Grievances</p>
+        <p><strong>OFFICIALLYONNOTICE.COM</strong> • The Petty Registry</p>
         <p>Public Web Project by <a href="https://blog.jakeparrillo.com/" target="_blank" rel="noopener">Jake Parrillo</a></p>
       </footer>
     </div>
 
+  </div>
+
+  <!-- Printable Half-Sheet Desk Citation (Parking Ticket Style) -->
+  <div id="printableCitationSheet">
+    <div class="cite-header">
+      <h3>PETTY VIOLATION CITATION</h3>
+      <p>THE PETTY REGISTRY • FORM PR-1223-C</p>
+    </div>
+    <div class="cite-meta">
+      <span id="citeCaseId">DOCKET: PR-0001</span>
+      <span id="citeDate">DATE: DEC 16, 2026</span>
+    </div>
+    <div class="cite-box-title">OFFENSE(S) PLACED ON NOTICE:</div>
+    <div id="citeItems"></div>
+    <div id="citeRant" class="cite-rant" style="display:none;"></div>
+    <div class="cite-checks">
+      [X] REPEAT OFFENDER &nbsp;&nbsp; [X] ZERO REMORSE<br/>
+      [X] REQUIRES IMMEDIATE ATTITUDE ADJUSTMENT<br/>
+      ISSUED BY: <strong id="citeAuthor">PETITIONER</strong>
+    </div>
+    <div class="cite-footer">
+      LEAVE ON OFFENDING DESK, FRIDGE, OR WINDSHIELD<br/>
+      FILE YOUR REBUTTAL AT OFFICIALLYONNOTICE.COM
+    </div>
   </div>
 
   <div id="toast" class="toast"></div>
@@ -658,7 +915,9 @@
   <script>
     const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbz4xnFiRCB8NrwKRoFKDhEjwaokh6VurePxM6Mrq23HhG4_1ZxO3LWMmntZdqSGd4E/exec';
     let lastSubmittedRecord = null;
-    let suggestionIndex = 0;
+    let suggestionCursor = 0;
+    let docketScoresMap = {};
+    const cosignedCaseIds = new Set();
 
     const SUGGESTION_BANK = [
       "Seeing kids take a called 3rd strike",
@@ -676,12 +935,14 @@
       "Unskippable 30-second video ads",
       "People who don't return shopping carts",
       "Lukewarm coffee",
-      "Self-checkout machines yelling 'unexpected item in bagging area'",
-      "Hotels that charge for Wi-Fi",
-      "Group texts that could have been a calendar invite"
+      "Self-checkout machines yelling at you",
+      "Hotels that still charge for Wi-Fi",
+      "Dogs in Home Depot"
     ];
 
     document.addEventListener('DOMContentLoaded', () => {
+      setupDropZones();
+      renderSuggestionBatch();
       loadRecentFilings();
     });
 
@@ -701,34 +962,74 @@
       window.scrollTo({ top: 0, behavior: 'instant' });
     }
 
-    function suggestNextEnemy() {
+    function toggleSuggestions() {
+      const drawer = document.getElementById('suggestionsDrawer');
+      const btn = document.getElementById('suggestToggleBtn');
+      const isOpen = drawer.style.display === 'block';
+      drawer.style.display = isOpen ? 'none' : 'block';
+      btn.classList.toggle('active', !isOpen);
+    }
+
+    function renderSuggestionBatch() {
+      const container = document.getElementById('suggestionChips');
+      const batch = [];
+      for (let i = 0; i < 4; i++) {
+        batch.push(SUGGESTION_BANK[(suggestionCursor + i) % SUGGESTION_BANK.length]);
+      }
+      suggestionCursor = (suggestionCursor + 4) % SUGGESTION_BANK.length;
+
+      container.innerHTML = batch.map(item => `
+        <div class="sug-chip" draggable="true" ondragstart="handleChipDragStart(event, '${escapeJs(item)}')">
+          <span>${escapeHtml(item)}</span>
+          <button type="button" class="sug-add-btn" title="Add to list" onclick="addSuggestionToSlot('${escapeJs(item)}')">+</button>
+        </div>
+      `).join('');
+    }
+
+    function handleChipDragStart(e, text) {
+      e.dataTransfer.setData('text/plain', text);
+      e.dataTransfer.effectAllowed = 'copy';
+    }
+
+    function setupDropZones() {
+      document.querySelectorAll('.enemy-row').forEach(row => {
+        row.addEventListener('dragover', e => {
+          e.preventDefault();
+          e.dataTransfer.dropEffect = 'copy';
+          row.classList.add('drag-over');
+        });
+        row.addEventListener('dragleave', () => {
+          row.classList.remove('drag-over');
+        });
+        row.addEventListener('drop', e => {
+          e.preventDefault();
+          row.classList.remove('drag-over');
+          const val = e.dataTransfer.getData('text/plain');
+          if (!val) return;
+          const input = row.querySelector('.enemy-input');
+          input.value = val;
+          flashInput(input);
+          showToast(`Added "${val}"`);
+        });
+      });
+    }
+
+    function addSuggestionToSlot(text) {
       const inputs = Array.from(document.querySelectorAll('.enemy-input'));
-      const currentValues = new Set(inputs.map(i => i.value.trim().toLowerCase()));
-
-      // Find next unused suggestion
-      let chosen = null;
-      for (let i = 0; i < SUGGESTION_BANK.length; i++) {
-        const candidate = SUGGESTION_BANK[(suggestionIndex + i) % SUGGESTION_BANK.length];
-        if (!currentValues.has(candidate.toLowerCase())) {
-          chosen = candidate;
-          suggestionIndex = (suggestionIndex + i + 1) % SUGGESTION_BANK.length;
-          break;
-        }
+      if (inputs.some(i => i.value.trim().toLowerCase() === text.toLowerCase())) {
+        showToast('Already on your list.');
+        return;
       }
+      const target = inputs.find(i => !i.value.trim()) || inputs[inputs.length - 1];
+      target.value = text;
+      flashInput(target);
+      showToast(`Added "${text}"`);
+    }
 
-      if (!chosen) return;
-
-      // Fill first empty slot, or overwrite slot 5 if all full
-      let targetInput = inputs.find(i => !i.value.trim());
-      if (!targetInput) {
-        targetInput = inputs[inputs.length - 1];
-      }
-
-      targetInput.value = chosen;
-      targetInput.classList.remove('flash-input');
-      void targetInput.offsetWidth;
-      targetInput.classList.add('flash-input');
-      showToast(`Suggested: "${chosen}"`);
+    function flashInput(el) {
+      el.classList.remove('flash-input');
+      void el.offsetWidth;
+      el.classList.add('flash-input');
     }
 
     function showToast(msg) {
@@ -744,84 +1045,78 @@
         const res = await fetch(`${SCRIPT_URL}?action=load`);
         const data = await res.json();
         if (data.status === 'ok') {
+          docketScoresMap = {};
+          (data.docket || []).forEach(d => {
+            docketScoresMap[String(d.name || '').trim().toLowerCase()] = Number(d.cosigns) || 1;
+          });
           renderRecentCases(data.recentCases || []);
         }
       } catch (err) {
         console.error('Load error:', err);
-        document.getElementById('recentContainer').innerHTML = '<p class="panel-sub">Unable to reach public archive. Refresh to retry.</p>';
+        document.getElementById('recentContainer').innerHTML = '<p class="panel-sub">Unable to reach The Petty Registry. Refresh to retry.</p>';
       }
     }
 
-    async function submitNotice() {
+    function submitNotice() {
       const author = document.getElementById('authorInput').value.trim() || 'Anonymous Citizen';
       const inputs = Array.from(document.querySelectorAll('.enemy-input'));
       const enemies = inputs.map(i => i.value.trim()).filter(Boolean);
       const rant = document.getElementById('rantInput').value.trim();
 
       if (enemies.length === 0) {
-        showToast('Enter at least 1 item (or tap + Suggest One).');
+        showToast('Add at least 1 item (or tap Need Inspiration?).');
         return;
       }
 
-      const btn = document.getElementById('submitBtn');
-      btn.disabled = true;
-      btn.textContent = 'Stamping & Filing...';
+      const tempCaseId = 'PR-' + Math.floor(1000 + Math.random() * 9000);
+      const dateFiled = new Date().toLocaleDateString('en-US', {
+        year: 'numeric',
+        month: 'short',
+        day: '2-digit'
+      }).toUpperCase();
 
-      try {
-        const response = await fetch(SCRIPT_URL, {
-          method: 'POST',
-          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify({
-            action: 'submit_notice',
-            author,
-            enemies,
-            rant,
-            mode: 'Standard'
-          })
-        });
+      lastSubmittedRecord = {
+        caseId: tempCaseId,
+        author,
+        enemies,
+        rant,
+        dateFiled
+      };
 
-        const result = await response.json();
-        const caseId = result.caseId || 'OON-' + Math.floor(1000 + Math.random() * 9000);
-        const dateFiled = new Date().toLocaleDateString('en-US', {
-          year: 'numeric',
-          month: 'short',
-          day: '2-digit'
-        }).toUpperCase();
+      renderSummonsCanvas(lastSubmittedRecord);
+      triggerSingleStampAnimation();
+      showToast('Filed in The Petty Registry!');
 
-        lastSubmittedRecord = {
-          caseId,
+      fetch(SCRIPT_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({
+          action: 'submit_notice',
           author,
           enemies,
           rant,
-          dateFiled
-        };
-
-        renderSummonsCanvas(lastSubmittedRecord);
-        triggerPrintAndStampAnimation();
-        showToast(`Docket ${caseId} certified and stamped.`);
+          mode: 'Standard'
+        })
+      })
+      .then(r => r.json())
+      .then(result => {
+        if (result && result.caseId && lastSubmittedRecord) {
+          lastSubmittedRecord.caseId = result.caseId;
+          renderSummonsCanvas(lastSubmittedRecord);
+        }
         loadRecentFilings();
-      } catch (err) {
-        console.error(err);
-        showToast('Transmission error. Check connection and retry.');
-      } finally {
-        btn.disabled = false;
-        btn.textContent = 'Certify & Stamp Official Notice';
-      }
+      })
+      .catch(err => console.error('Background sync error:', err));
     }
 
-    function triggerPrintAndStampAnimation() {
+    function triggerSingleStampAnimation() {
       const resultBox = document.getElementById('summonsResult');
       const printStage = document.getElementById('printStage');
-      const stampOverlay = document.getElementById('stampOverlay');
 
       resultBox.style.display = 'block';
-
-      printStage.classList.remove('printing');
-      stampOverlay.classList.remove('slam');
+      printStage.classList.remove('stamped-once');
       void printStage.offsetWidth;
-
-      printStage.classList.add('printing');
-      stampOverlay.classList.add('slam');
+      printStage.classList.add('stamped-once');
 
       resultBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     }
@@ -831,98 +1126,124 @@
       const ctx = canvas.getContext('2d');
 
       ctx.fillStyle = '#FAF9F5';
-      ctx.fillRect(0, 0, 800, 1000);
+      ctx.fillRect(0, 0, 800, 1040);
 
       ctx.strokeStyle = '#141413';
       ctx.lineWidth = 10;
-      ctx.strokeRect(28, 28, 744, 944);
-
+      ctx.strokeRect(26, 26, 748, 988);
       ctx.lineWidth = 2;
-      ctx.strokeRect(42, 42, 716, 916);
+      ctx.strokeRect(40, 40, 720, 960);
 
+      // Letterhead Banner with Seal Logo
       ctx.fillStyle = '#1E293B';
-      ctx.fillRect(42, 42, 716, 82);
-      ctx.fillStyle = '#FFFFFF';
-      ctx.font = 'bold 20px "Space Mono", monospace';
-      ctx.textAlign = 'center';
-      ctx.fillText('DEPARTMENT OF PETTY AFFAIRS • FORM OON-1040B', 400, 78);
-      ctx.font = '14px "Space Mono", monospace';
-      ctx.fillStyle = '#CBD5E1';
-      ctx.fillText('OFFICIAL PUBLIC DOCKET & ADMINISTRATIVE SUMMONS', 400, 104);
+      ctx.fillRect(40, 40, 720, 102);
 
-      ctx.fillStyle = '#141413';
-      ctx.textAlign = 'left';
-      ctx.font = 'bold 18px "Space Mono", monospace';
-      ctx.fillText(`DOCKET NO:  ${record.caseId}`, 72, 168);
-      ctx.fillText(`DATE FILED: ${record.dateFiled}`, 455, 168);
-      ctx.fillText(`PETITIONER: ${record.author.toUpperCase()}`, 72, 200);
+      ctx.save();
+      ctx.translate(96, 91);
+      ctx.beginPath();
+      ctx.arc(0, 0, 32, 0, Math.PI * 2);
+      ctx.fillStyle = '#FAF9F5';
+      ctx.fill();
+      ctx.lineWidth = 2.5;
+      ctx.strokeStyle = '#141413';
+      ctx.stroke();
 
       ctx.beginPath();
-      ctx.moveTo(72, 224);
-      ctx.lineTo(728, 224);
+      ctx.arc(0, 0, 23, 0, Math.PI * 2);
+      ctx.fillStyle = '#1E293B';
+      ctx.fill();
+
+      ctx.fillStyle = '#B91C1C';
+      ctx.fillRect(-7, -19, 14, 4);
+      ctx.fillStyle = '#FAF9F5';
+      ctx.fillRect(-3.5, -11, 7, 17);
+      ctx.beginPath();
+      ctx.arc(0, 13, 3.8, 0, Math.PI * 2);
+      ctx.fillStyle = '#B91C1C';
+      ctx.fill();
+      ctx.restore();
+
+      ctx.fillStyle = '#FFFFFF';
+      ctx.font = 'bold 24px "Space Mono", monospace';
+      ctx.textAlign = 'left';
+      ctx.fillText('THE PETTY REGISTRY • FORM PR-1223', 146, 84);
+      ctx.font = 'bold 17px "Space Mono", monospace';
+      ctx.fillStyle = '#CBD5E1';
+      ctx.fillText('OFFICIAL PUBLIC FILING', 146, 114);
+
+      ctx.fillStyle = '#141413';
+      ctx.font = 'bold 21px "Space Mono", monospace';
+      ctx.fillText(`DOCKET NO:  ${record.caseId}`, 66, 186);
+      ctx.fillText(`DATE FILED: ${record.dateFiled}`, 435, 186);
+      ctx.fillText(`PETITIONER: ${record.author.toUpperCase()}`, 66, 222);
+
+      ctx.beginPath();
+      ctx.moveTo(66, 246);
+      ctx.lineTo(734, 246);
       ctx.lineWidth = 3;
       ctx.strokeStyle = '#141413';
       ctx.stroke();
 
-      ctx.font = 'bold 31px "Space Mono", monospace';
-      ctx.fillText('RESPONDENTS PLACED ON NOTICE:', 72, 276);
+      ctx.font = 'bold 34px "Space Mono", monospace';
+      ctx.fillText("WHO'S ON NOTICE:", 66, 302);
 
-      let y = 334;
+      let y = 364;
       record.enemies.forEach((enemy, idx) => {
         ctx.fillStyle = '#B91C1C';
-        ctx.font = 'bold 25px "Space Mono", monospace';
-        ctx.fillText(`0${idx + 1}.`, 72, y);
+        ctx.font = 'bold 28px "Space Mono", monospace';
+        ctx.fillText(`0${idx + 1}.`, 66, y);
 
         ctx.fillStyle = '#141413';
-        ctx.font = 'bold 24px "Courier Prime", monospace';
-        const lines = wrapText(ctx, enemy, 580);
+        ctx.font = 'bold 27px "Courier Prime", monospace';
+        const lines = wrapText(ctx, enemy, 595);
         lines.forEach((line, lIdx) => {
-          ctx.fillText(line, 134, y + (lIdx * 31));
+          ctx.fillText(line, 132, y + (lIdx * 34));
         });
-        y += Math.max(54, lines.length * 33 + 20);
+        y += Math.max(58, lines.length * 36 + 20);
       });
 
       if (record.rant) {
-        y = Math.max(y + 10, 675);
+        y = Math.max(y + 12, 700);
         ctx.fillStyle = '#F1EFE8';
-        ctx.fillRect(72, y, 656, 124);
+        ctx.fillRect(66, y, 668, 132);
         ctx.strokeStyle = '#141413';
         ctx.lineWidth = 2;
-        ctx.strokeRect(72, y, 656, 124);
+        ctx.strokeRect(66, y, 668, 132);
 
         ctx.fillStyle = '#B91C1C';
-        ctx.font = 'bold 15px "Space Mono", monospace';
-        ctx.fillText('SWORN STATEMENT OF FACT:', 90, y + 28);
+        ctx.font = 'bold 17px "Space Mono", monospace';
+        ctx.fillText('SWORN STATEMENT OF FACT:', 84, y + 30);
 
         ctx.fillStyle = '#141413';
-        ctx.font = 'italic 19px "Courier Prime", monospace';
-        const rantLines = wrapText(ctx, `"${record.rant}"`, 620).slice(0, 3);
+        ctx.font = 'italic 22px "Courier Prime", monospace';
+        const rantLines = wrapText(ctx, `"${record.rant}"`, 630).slice(0, 3);
         rantLines.forEach((line, i) => {
-          ctx.fillText(line, 90, y + 58 + (i * 25));
+          ctx.fillText(line, 84, y + 62 + (i * 28));
         });
       }
 
+      // Single Rubber Stamp: "FILED ON [DATE]"
       ctx.save();
-      ctx.translate(605, 868);
-      ctx.rotate(-12 * Math.PI / 180);
+      ctx.translate(545, 912);
+      ctx.rotate(-9 * Math.PI / 180);
       ctx.strokeStyle = '#B91C1C';
-      ctx.lineWidth = 6;
-      ctx.strokeRect(-124, -36, 248, 66);
-      ctx.lineWidth = 2;
-      ctx.strokeRect(-118, -30, 236, 54);
+      ctx.lineWidth = 5;
+      ctx.strokeRect(-185, -32, 370, 58);
+      ctx.lineWidth = 1.5;
+      ctx.strokeRect(-179, -26, 358, 46);
       ctx.fillStyle = '#B91C1C';
-      ctx.font = 'bold 31px "Space Mono", monospace';
+      ctx.font = 'bold 23px "Space Mono", monospace';
       ctx.textAlign = 'center';
-      ctx.fillText('ON NOTICE', 0, 9);
+      ctx.fillText(`FILED ON ${record.dateFiled}`, 0, 6);
       ctx.restore();
 
       ctx.fillStyle = '#141413';
       ctx.textAlign = 'left';
-      ctx.font = 'bold 19px "Space Mono", monospace';
-      ctx.fillText('officiallyonnotice.com', 72, 900);
+      ctx.font = 'bold 21px "Space Mono", monospace';
+      ctx.fillText('officiallyonnotice.com', 66, 938);
       ctx.fillStyle = '#575652';
-      ctx.font = 'bold 14px "Space Mono", monospace';
-      ctx.fillText('CERTIFIED PUBLIC RECORD • FORM OON-1040B', 72, 926);
+      ctx.font = 'bold 15px "Space Mono", monospace';
+      ctx.fillText('THE PETTY REGISTRY • FORM PR-1223', 66, 966);
     }
 
     function wrapText(ctx, text, maxWidth) {
@@ -945,43 +1266,156 @@
     function copyGroupChatText() {
       if (!lastSubmittedRecord) return;
       const listPreview = lastSubmittedRecord.enemies.slice(0, 3).join(', ');
-      const shareText = `OFFICIAL NOTICE (${lastSubmittedRecord.caseId}): I have formally placed ${listPreview} ON NOTICE with the Department of Petty Affairs.\n\nFile your own Form OON-1040B:\nhttps://officiallyonnotice.com`;
+      const shareText = `OFFICIAL PUBLIC FILING (${lastSubmittedRecord.caseId}): I just put ${listPreview} ON NOTICE in The Petty Registry.\n\nFile yours:\nhttps://officiallyonnotice.com`;
       navigator.clipboard.writeText(shareText).then(() => {
-        showToast('Summons summary copied! Paste into your group chat.');
+        showToast('Copied! Drop it in the group chat.');
       });
     }
 
-    function downloadSummonsCard() {
+    async function shareToInstagramStories() {
       const canvas = document.getElementById('summonsCanvas');
-      const link = document.createElement('a');
-      link.download = `${lastSubmittedRecord ? lastSubmittedRecord.caseId : 'Officially-On-Notice'}.png`;
-      link.href = canvas.toDataURL('image/png');
-      link.click();
+      canvas.toBlob(async (blob) => {
+        const fileName = `${lastSubmittedRecord ? lastSubmittedRecord.caseId : 'Officially-On-Notice'}.png`;
+        const file = new File([blob], fileName, { type: 'image/png' });
+
+        if (navigator.canShare && navigator.canShare({ files: [file] })) {
+          try {
+            await navigator.share({
+              files: [file],
+              title: 'Officially On Notice',
+              text: 'Filed in The Petty Registry: https://officiallyonnotice.com'
+            });
+            return;
+          } catch (err) {}
+        }
+
+        const link = document.createElement('a');
+        link.download = fileName;
+        link.href = canvas.toDataURL('image/png');
+        link.click();
+        showToast('Summons PNG saved! Upload to your Instagram Story.');
+      }, 'image/png');
     }
 
+    function shareToX() {
+      if (!lastSubmittedRecord) return;
+      const listPreview = lastSubmittedRecord.enemies.slice(0, 3).join(', ');
+      const tweetText = encodeURIComponent(`OFFICIAL PUBLIC FILING (${lastSubmittedRecord.caseId}): I just put ${listPreview} ON NOTICE in The Petty Registry.\n\nFile yours at https://officiallyonnotice.com`);
+      window.open(`https://twitter.com/intent/tweet?text=${tweetText}`, '_blank', 'noopener');
+    }
+
+    // Printable Parking-Ticket Style Desk Citation
+    function printDeskCitation() {
+      if (!lastSubmittedRecord) return;
+
+      document.getElementById('citeCaseId').textContent = `DOCKET: ${lastSubmittedRecord.caseId}`;
+      document.getElementById('citeDate').textContent = `DATE: ${lastSubmittedRecord.dateFiled}`;
+      document.getElementById('citeAuthor').textContent = lastSubmittedRecord.author.toUpperCase();
+
+      document.getElementById('citeItems').innerHTML = lastSubmittedRecord.enemies
+        .map((e, i) => `<div class="cite-item">0${i + 1}. ${escapeHtml(e)}</div>`)
+        .join('');
+
+      const rantEl = document.getElementById('citeRant');
+      if (lastSubmittedRecord.rant) {
+        rantEl.style.display = 'block';
+        rantEl.textContent = `STATEMENT: "${lastSubmittedRecord.rant}"`;
+      } else {
+        rantEl.style.display = 'none';
+      }
+
+      window.print();
+    }
+
+    // Recent Public Filings with +1 Cosign & Most Cosigned This Week Badge
     function renderRecentCases(cases) {
       const container = document.getElementById('recentContainer');
       if (!cases.length) {
-        container.innerHTML = '<p class="panel-sub">No certified filings on the docket yet.</p>';
+        container.innerHTML = '<p class="panel-sub">No filings in The Petty Registry yet.</p>';
         return;
       }
 
-      container.innerHTML = cases.slice(0, 8).map(c => `
-        <div class="filing-card">
-          <div class="filing-meta">
-            <span><strong>${escapeHtml(c.caseId)}</strong> • PETITIONER: ${escapeHtml(c.author.toUpperCase())}</span>
-            <span class="status-pill">ON NOTICE</span>
+      // Compute cosign score per filing based on its lead respondent in Docket_Tallies
+      const enriched = cases.slice(0, 8).map(c => {
+        const leadEnemy = (c.enemies && c.enemies[0]) ? String(c.enemies[0]).trim().toLowerCase() : '';
+        const count = docketScoresMap[leadEnemy] || 1;
+        return { ...c, cosignCount: count };
+      });
+
+      // Find the highest cosigned filing to award the weekly badge
+      let topCaseId = null;
+      let highestScore = 0;
+      enriched.forEach(item => {
+        if (item.cosignCount > highestScore) {
+          highestScore = item.cosignCount;
+          topCaseId = item.caseId;
+        }
+      });
+
+      container.innerHTML = enriched.map(c => {
+        const isTop = c.caseId === topCaseId && highestScore > 0;
+        const alreadyCosigned = cosignedCaseIds.has(c.caseId);
+        const leadEnemy = (c.enemies && c.enemies[0]) ? c.enemies[0] : '';
+
+        return `
+          <div class="filing-card ${isTop ? 'top-cosigned' : ''}">
+            ${isTop ? `<div class="top-badge-strip">&#9733; Most Cosigned This Week</div>` : ''}
+            <div class="filing-meta">
+              <span><strong>${escapeHtml(c.caseId)}</strong> • PETITIONER: ${escapeHtml(c.author.toUpperCase())}</span>
+              <span class="status-pill">ON NOTICE</span>
+            </div>
+            <div class="filing-list">
+              ${c.enemies.map((e, i) => `<strong>0${i + 1}.</strong> ${escapeHtml(e)}`).join(' &nbsp;•&nbsp; ')}
+            </div>
+            ${c.rant ? `<div class="filing-rant">"${escapeHtml(c.rant)}"</div>` : ''}
+            <div class="filing-footer">
+              <button type="button"
+                      class="cosign-btn ${alreadyCosigned ? 'cosigned' : ''}"
+                      ${alreadyCosigned ? 'disabled' : ''}
+                      onclick="cosignFiling('${escapeJs(c.caseId)}', '${escapeJs(leadEnemy)}', this)">
+                ${alreadyCosigned ? '&#10003; Cosigned' : '+1 Cosign'}
+              </button>
+              <span class="cosign-count-tag" id="count-${escapeHtml(c.caseId)}">${c.cosignCount} COSIGNS</span>
+            </div>
           </div>
-          <div class="filing-list">
-            ${c.enemies.map((e, i) => `<strong>0${i + 1}.</strong> ${escapeHtml(e)}`).join(' &nbsp;•&nbsp; ')}
-          </div>
-          ${c.rant ? `<div class="filing-rant">"${escapeHtml(c.rant)}"</div>` : ''}
-        </div>
-      `).join('');
+        `;
+      }).join('');
+    }
+
+    function cosignFiling(caseId, leadEnemy, btnEl) {
+      if (cosignedCaseIds.has(caseId)) return;
+      cosignedCaseIds.add(caseId);
+
+      btnEl.classList.add('cosigned');
+      btnEl.disabled = true;
+      btnEl.innerHTML = '&#10003; Cosigned';
+
+      const countEl = document.getElementById(`count-${caseId}`);
+      if (countEl) {
+        const current = parseInt(countEl.textContent, 10) || 1;
+        countEl.textContent = `${current + 1} COSIGNS`;
+      }
+
+      if (leadEnemy) {
+        const key = leadEnemy.trim().toLowerCase();
+        docketScoresMap[key] = (docketScoresMap[key] || 1) + 1;
+
+        fetch(SCRIPT_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ action: 'vote_docket', enemy: leadEnemy, type: 'cosign' })
+        }).catch(() => {});
+      }
+
+      showToast(`Cosigned ${caseId} in The Petty Registry!`);
     }
 
     function escapeHtml(str) {
       return String(str).replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+    }
+
+    function escapeJs(str) {
+      return String(str).replace(/\\/g, '\\\\').replace(/'/g, "\\'");
     }
   </script>
 </body>
